@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Beka — prévia da interface</title>
+  <meta name="claude:search" content="Prévia navegável da interface da Beka, uma assistente pessoal de desktop com visual de vidro e estrelas. Mostra agenda, e-mails, saúde, financeiro, projetos e uma conversa simulada, tudo com dados fictícios. Parecido com um painel de assistente virtual ou dashboard pessoal.">
+  <link rel="stylesheet" href="src/css/style.css">
+  <link rel="stylesheet" href="src/css/consumo.css">
+  <link rel="stylesheet" href="src/css/conversas.css">
+  <link rel="stylesheet" href="src/css/memoria.css">
+  <link rel="stylesheet" href="src/css/confirmar.css">
+  <link rel="stylesheet" href="src/css/personalidade.css">
+  <link rel="stylesheet" href="src/css/google-contas.css">
+  <link rel="stylesheet" href="src/css/email-contas.css">
+  <link rel="stylesheet" href="src/css/palco.css">
+  <link rel="stylesheet" href="src/css/ativacao.css">
+  <link rel="stylesheet" href="src/css/comunicacao.css">
+  <link rel="stylesheet" href="src/css/widget-comunicacao.css">
+  <link rel="stylesheet" href="src/css/financeiro.css">
+  <link rel="stylesheet" href="src/css/menu-lateral.css">
+  <link rel="stylesheet" href="src/css/inicio.css">
+  <link rel="stylesheet" href="src/css/padrao-visual.css">
+  <link rel="stylesheet" href="demo/vitrine.css">
+</head>
+<script src="demo/ponte-demo.js"></script>
+<script src="src/js/csp-avisos.js"></script>
+<script src="src/js/tema-inicial.js"></script>
+<body data-view="pessoal">
+
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <filter id="bk-vidro" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22x%22%20x1%3D%220%22%20x2%3D%221%22%20y1%3D%220%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f00%22/%3E%3Cstop%20offset%3D%22.14%22%20stop-color%3D%22%23800000%22/%3E%3Cstop%20offset%3D%22.86%22%20stop-color%3D%22%23800000%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23000%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22y%22%20x1%3D%220%22%20x2%3D%220%22%20y1%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230f0%22/%3E%3Cstop%20offset%3D%22.18%22%20stop-color%3D%22%23008000%22/%3E%3Cstop%20offset%3D%22.82%22%20stop-color%3D%22%23008000%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23000%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23x%29%22/%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23y%29%22%20style%3D%22mix-blend-mode%3Ascreen%22/%3E%3C/svg%3E" preserveAspectRatio="none" result="lente"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="1" seed="7" result="onda"/>
+    <feComposite in="lente" in2="onda" operator="arithmetic" k1="0" k2="0.92" k3="0.08" k4="-0.04" result="mapa"/>
+    <feGaussianBlur in="SourceGraphic" stdDeviation="0.6" result="leve"/>
+    <feDisplacementMap in="leve" in2="mapa" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="bk-vidro-tela" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.004 0.006" numOctaves="1" seed="3" result="onda"/>
+    <feDisplacementMap in="SourceGraphic" in2="onda" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<svg width="0" height="0" style="position:absolute;pointer-events:none;overflow:hidden" aria-hidden="true">
+  <defs>
+    <filter id="liquid-glass" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+  </defs>
+</svg>
+
+<div id="bg-layer"></div>
+
+<canvas id="star-canvas"></canvas>
+
+<div class="cam-orb-hero" id="camOrbHero">
+  <div id="beka-orb-ambient"></div>
+  <div class="orb-status" id="orbStatus"></div>
+  <div id="bekaLoader">
+    <div class="loader-wrapper">
+      <div class="beka-lword beka-lword--ouvindo">
+        <span class="loader-letter">O</span>
+        <span class="loader-letter">u</span>
+        <span class="loader-letter">v</span>
+        <span class="loader-letter">i</span>
+        <span class="loader-letter">n</span>
+        <span class="loader-letter">d</span>
+        <span class="loader-letter">o</span>
+      </div>
+      <div class="loader"></div>
+    </div>
+  </div>
+</div>
+
+<div class="home-top-menu" id="homeTopMenu"></div>
+
+<div class="area-modal-backdrop" id="areaModalBackdrop" data-acao="goView" data-args='["pessoal"]'></div>
+<button class="area-modal-close" id="areaModalClose" data-acao="goView" data-args='["pessoal"]' title="Fechar" aria-label="Fechar seção">✕</button>
+
+<div id="progress-bar"></div>
+
+<div class="titlebar">
+  <img src="assets/bekalogo.png" class="tb-logo" alt="Beka" draggable="false">
+  <div class="tb-btns">
+    <button class="tb-btn tb-min"
+            data-acao="bekaJanela.minimizar"
+            title="Minimizar">&#x2500;</button>
+    <button class="tb-btn tb-max"
+            data-acao="bekaJanela.maximizar"
+            title="Maximizar">&#x25A1;</button>
+    <button class="tb-btn tb-close"
+            data-acao="bekaJanela.fechar"
+            title="Fechar">&#x2715;</button>
+  </div>
+</div>
+
+<div class="ambient-header-fixed" id="ambientHeaderFixed">
+    
+    <div class="chat-ambient" id="chatAmbient">
+
+      <div class="cam-top-row">
+        
+        <div class="cam-clock-block">
+          <div class="cam-clock"><span id="ch">00</span><span class="cam-sep">:</span><span id="cm">00</span></div>
+          <div class="cam-date" id="cd"></div>
+        </div>
+        <div class="cam-weather" id="ambWeather"></div>
+      </div>
+
+      <div class="cam-player" id="ambPlayer" data-state="off" data-acao="SpotifyPlayer.cardClick" data-args='[{"$":"ev"}]'>
+        <div class="cam-art-wrap">
+          <div class="cam-player-art" id="ambArt">
+            <svg class="cam-art-ph" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </div>
+          <span class="cam-sp-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="#1DB954"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+          </span>
+        </div>
+        <div class="cam-player-info">
+          <span class="cam-track" id="ambTrack">Conectar Spotify</span>
+          <span class="cam-sub">
+            <span class="cam-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="cam-artist" id="ambArtist">Clique pra entrar com sua conta</span>
+          </span>
+        </div>
+        <div class="cam-player-btns">
+          <button class="cam-pb cam-pb-prev" title="Anterior" aria-label="Anterior" data-acao="SpotifyPlayer.skipPrev">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M6 5h2v14H6zM20 5.5v13a.5.5 0 0 1-.77.42L9.5 12.42a.5.5 0 0 1 0-.84l9.73-6.5a.5.5 0 0 1 .77.42z"/></svg>
+          </button>
+          <button class="cam-pb cam-pb-play" title="Play/Pausar" aria-label="Play ou pausar" data-acao="SpotifyPlayer.pauseOrResume">
+            <svg class="ic-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.14v13.72a.6.6 0 0 0 .92.5l10.6-6.86a.6.6 0 0 0 0-1L8.92 4.64a.6.6 0 0 0-.92.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+          </button>
+          <button class="cam-pb cam-pb-next" title="Próxima" aria-label="Próxima" data-acao="SpotifyPlayer.skipNext">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M16 5h2v14h-2zM4 5.5v13a.5.5 0 0 0 .77.42l9.73-6.5a.5.5 0 0 0 0-.84L4.77 5.08A.5.5 0 0 0 4 5.5z"/></svg>
+          </button>
+        </div>
+        <button class="cam-connect" type="button" data-acao="SpotifyPlayer.connect">Conectar</button>
+        <input type="range" id="spProgress" class="cam-progress" aria-label="Posição da música"
+               min="0" max="100" value="0" step="0.1"
+               data-acao-input="SpotifyPlayer.seek" data-args-input='[{"$":"numero"}]'>
+      </div>
+
+    </div>
+</div>
+
+<div class="sidebar">
+  
+  <div class="sb-nav-group">
+    
+    <button class="sb-nav" data-view="financeiro" style="--sb-clr:#FFCC00" data-tooltip="Financeiro" data-acao="goView" data-args='["financeiro"]'>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><circle cx="17" cy="15" r="1.5" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
+    
+    <button class="sb-nav" data-view="trabalho" style="--sb-clr:#FF8800" data-tooltip="Trabalho" data-acao="goView" data-args='["trabalho"]'>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+        <line x1="12" y1="12" x2="12" y2="16"/><line x1="8" y1="14" x2="16" y2="14"/>
+      </svg>
+    </button>
+    
+    <button class="sb-nav" data-view="projetos" style="--sb-clr:#FF2222" data-tooltip="Projetos" data-acao="goView" data-args='["projetos"]'>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+        <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+      </svg>
+    </button>
+    
+    <button class="sb-nav active" data-view="pessoal" style="--sb-clr:#2288FF" data-tooltip="Pessoal" data-acao="goView" data-args='["pessoal"]'>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+      </svg>
+    </button>
+    
+    <button class="sb-nav" data-view="saude" style="--sb-clr:#22CC44" data-tooltip="Saúde" data-acao="goView" data-args='["saude"]'>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+      </svg>
+    </button>
+    
+    <button class="sb-nav" data-view="social" style="--sb-clr:#00BBCC" data-tooltip="Comunicação" data-acao="goView" data-args='["social"]'>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="sb-spacer"></div>
+
+  <div class="sb-bottom-group">
+    <button class="sb-nav" style="--sb-clr:#888" data-tooltip="Configurações" data-acao="openSettings">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<div class="main-area" id="mainArea">
+
+  <div class="section-title-row">
+    <span class="main-view-title" id="mainViewTitle">Dashboard</span>
+  </div>
+
+  <div class="side-panel" id="panelLeft">
+    <div class="sp-head">
+      <span class="sp-title" id="spLeftTitle">Meu Dia</span>
+    </div>
+    <div class="sp-body" id="spLeftBody">
+      <div class="sp-empty">Carregando widgets...</div>
+    </div>
+  </div>
+
+  <div class="chat-col-dim" id="chatColDim" data-acao="toggleChatDrawer"></div>
+  <div class="chat-col" id="chatCol">
+    
+    <div class="chat-arrastar" id="chatArrastar" title="Arrastar a conversa (duplo clique volta ao lugar de sempre)"></div>
+
+    <div class="aurora-bg" aria-hidden="true">
+      <div class="aurora-blob" id="auroraBlob1"></div>
+      <div class="aurora-blob" id="auroraBlob2"></div>
+    </div>
+
+    <div class="chat-statusbar">
+      <div class="chat-sb-status">
+        <div class="bp-dot" id="bpDot"></div>
+        <span class="bp-status-label" id="bpStatusLabel">em espera</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        
+        <button class="bp-btn" id="convModeBtn" data-acao="toggleConvMode" title="Ativar modo conversa direta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+        </button>
+        
+        <button class="bp-btn" data-acao="toggleVoiceOut" title="Voz da Beka">
+          <svg id="voiceIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <button class="chat-collapse-btn" id="chatCollapseBtn" data-acao="toggleChatCollapse" title="Minimizar conversa">
+      <svg id="chatCollapseIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+
+    <button class="chat-fechar" type="button" data-acao="toggleChatDrawer" data-args='[false]' title="Fechar a conversa (Esc)" aria-label="Fechar a conversa">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+
+    <div class="chat-box" id="chatBox"></div>
+
+    <div class="cv-view" id="agendaView" style="display:none">
+      
+      <div class="cv-header ag-cab">
+        <div class="ag-cab-lado">
+          <button type="button" class="ag-seta" data-ag-acao="anterior" aria-label="Anterior" title="Anterior">‹</button>
+          <button type="button" class="ag-seta" data-ag-acao="proximo" aria-label="Próximo" title="Próximo">›</button>
+          <button type="button" class="ag-btn ag-btn-hoje" data-ag-acao="hoje">Hoje</button>
+          <span class="ag-periodo" id="agPeriodo" aria-live="polite"></span>
+        </div>
+        <div class="ag-visoes" role="tablist" aria-label="Visão da agenda">
+          <button type="button" class="ag-btn ag-visao" role="tab" data-ag-acao="visao" data-visao="dia">Dia</button>
+          <button type="button" class="ag-btn ag-visao" role="tab" data-ag-acao="visao" data-visao="semana">Semana</button>
+          <button type="button" class="ag-btn ag-visao" role="tab" data-ag-acao="visao" data-visao="mes">Mês</button>
+        </div>
+        <div class="ag-cab-lado ag-cab-dir">
+          <button type="button" class="kb-modal-close" data-ag-acao="fechar" title="Fechar" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+
+      <div class="ag-corpo">
+        
+        <aside class="ag-lateral">
+          <div class="ag-minical" id="agMiniCal"></div>
+          <div class="ag-novos">
+            <button type="button" class="ag-btn ag-btn-novo" data-ag-acao="novo-evento">+ Evento</button>
+            <button type="button" class="ag-btn ag-btn-novo" data-ag-acao="nova-tarefa">+ Tarefa</button>
+          </div>
+          <div class="ag-tarefas-mes">
+            <div class="ag-tm-titulo" id="agTarefasMesTitulo"></div>
+            <div class="ag-tm-lista" id="agTarefasMes"></div>
+          </div>
+        </aside>
+        
+        <section class="ag-conteudo" id="agConteudo"></section>
+      </div>
+
+      <div class="cv-ev-modal-ov" id="agEventoModal" style="display:none">
+        <div class="cv-event-form" role="dialog" aria-modal="true" aria-labelledby="agEvTituloForm">
+          <div class="cv-form-title" id="agEvTituloForm">Novo evento</div>
+          <input class="cv-field" id="agEvTitulo" placeholder="Título do evento" maxlength="200" aria-label="Título do evento" />
+          <input class="cv-field" id="agEvData" type="date" aria-label="Data" />
+          <div class="cv-field-row">
+            <input class="cv-field" id="agEvInicio" type="time" aria-label="Início" />
+            <input class="cv-field" id="agEvFim" type="time" aria-label="Fim" />
+          </div>
+          <textarea class="cv-field cv-field-ta" id="agEvDesc" placeholder="Descrição (opcional)" rows="2" aria-label="Descrição"></textarea>
+          <label class="ag-ev-conta" id="agEvContaCampo" hidden>
+            <span>Agenda</span>
+            <select class="cv-field" id="agEvConta" aria-label="Em qual agenda do Google criar"></select>
+          </label>
+          <div class="cv-form-btns">
+            <button type="button" class="cv-btn-save" data-ag-acao="salvar-evento">Salvar</button>
+            <button type="button" class="cv-btn-cancel" data-ag-acao="cancelar">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cv-ev-modal-ov" id="agTarefaModal" style="display:none">
+        <div class="cv-event-form" role="dialog" aria-modal="true" aria-labelledby="agTfTituloForm">
+          <div class="cv-form-title" id="agTfTituloForm">Nova tarefa</div>
+          <input class="cv-field" id="agTfTitulo" placeholder="O que precisa fazer?" maxlength="200" aria-label="Tarefa" />
+          <label class="ag-campo-rotulo" for="agTfData">Dia (deixe vazio para uma tarefa sem data)</label>
+          <input class="cv-field" id="agTfData" type="date" />
+          <label class="ag-campo-rotulo" for="agTfHora">Me lembrar às (opcional, toca o alarme)</label>
+          <input class="cv-field" id="agTfHora" type="time" />
+          <div class="cv-form-btns">
+            <button type="button" class="cv-btn-save" data-ag-acao="salvar-tarefa">Salvar</button>
+            <button type="button" class="cv-btn-cancel" data-ag-acao="cancelar">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-view" id="meditacaoView" style="display:none">
+      <div class="cv-header">
+        <button class="cv-back" data-acao="closeCentralView">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Voltar
+        </button>
+        <span class="cv-title">🧘 Meditação</span>
+        <span id="mvHeaderStat" style="font-size:12px;color:var(--muted)"></span>
+      </div>
+      <div id="mvBody" style="flex:1;overflow-y:auto;padding:16px 20px"></div>
+    </div>
+
+    <div class="cv-view" id="hidratacaoView" style="display:none">
+      <div class="cv-header">
+        <button class="cv-back" data-acao="closeCentralView">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Voltar
+        </button>
+        <span class="cv-title">💧 Hidratação</span>
+        <span id="hvHeaderStat" style="font-size:12px;color:var(--muted)"></span>
+      </div>
+      <div id="hvBody" style="flex:1;overflow-y:auto;padding:16px 20px"></div>
+    </div>
+
+    <div class="cv-view" id="exerciciosView" style="display:none">
+      <div class="cv-header">
+        <button class="cv-back" data-acao="closeCentralView">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Voltar
+        </button>
+        <span class="cv-title">🏋️ Exercícios de Hoje</span>
+        <span id="exHeaderStat" style="font-size:12px;color:var(--muted);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+      </div>
+      <div id="exBody" style="flex:1;overflow-y:auto;padding:16px 20px"></div>
+    </div>
+
+    <div class="cv-view" id="calcView" style="display:none">
+      <div class="cv-header">
+        <button class="cv-back" data-acao="closeCentralView">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Voltar
+        </button>
+        <span class="cv-title">🧮 Calculadora</span>
+      </div>
+      <div id="calcBody" style="flex:1;display:flex;align-items:center;justify-content:center;padding:20px 16px"></div>
+    </div>
+
+    <div class="input-bar" id="homeInputBar">
+
+      <div class="ib-pill">
+        <div class="ib-icons-left">
+          <button class="ib-icon-btn" id="attachBtn" data-acao="openAttach" title="Anexar arquivo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+            </svg>
+          </button>
+          <button class="ib-icon-btn" data-acao="clicarNoElemento" data-args='["fileInput"]' title="Enviar imagem">
+            <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+              <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/>
+              <path d="m21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+            </svg>
+          </button>
+          <button class="ib-icon-btn" title="Pasta">
+            <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+              <path d="m6 14l1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>
+            </svg>
+          </button>
+          
+          <button class="ib-icon-btn ib-dict-btn" id="dictBtn" data-acao-mousedown="prevenirPadrao" data-acao="handleDictBtn" title="Ditar: fale e o texto aparece no campo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="23"/>
+            </svg>
+          </button>
+        </div>
+        <input type="file" id="fileInput" accept="image/*,.pdf" style="display:none" data-acao-change="handleFile" data-args-change='[{"$":"el"}]'>
+        <div class="attach-preview" id="attachPreview" style="display:none">
+          <img id="attachThumb" class="attach-thumb" alt="Miniatura da imagem anexada" style="display:none">
+          <span id="attachName"></span>
+          <button data-acao="clearAttach" title="Remover anexo" aria-label="Remover anexo" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:14px;">✕</button>
+        </div>
+        <input class="ti" id="ti"
+               placeholder="Pergunte qualquer coisa..."
+               data-acao-keydown="handleInputKeydown" data-args-keydown='[{"$":"ev"}]'
+               data-acao-keyup="handleInputKeyup" data-args-keyup='[{"$":"ev"}]'
+               data-acao-input="onInputChange" data-args-input='[{"$":"valor"}]'>
+        <button class="action-btn" id="actionBtn" data-acao="handleActionBtn">
+          <svg id="iconMic" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2">
+            <path d="M12 4v16m4-13v10M8 7v10m12-6v2M4 11v2"/>
+          </svg>
+          <svg id="iconSend" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <path d="m5 12l7-7l7 7m-7 7V5"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="chat-col-tail" id="chatColTail"></div>
+
+  <div class="kb-modal-backdrop" id="kbModalBackdrop" data-acao="closeKanban"></div>
+  <div class="kanban-view" id="kanbanView" style="display:none">
+    <div class="kb-header" id="kbHeader">
+      <button class="kb-back" data-acao="closeKanban">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Voltar
+      </button>
+      <span class="kb-title" id="kbTitle">Projeto</span>
+      <div class="kb-header-actions">
+        <button class="kb-btn-sm" data-acao="kbAddColuna">+ Coluna</button>
+        <button class="kb-btn-sm kb-btn-red" data-acao="kbArquivarProjeto">Arquivar</button>
+      </div>
+    </div>
+    <div class="kb-board" id="kbBoard"></div>
+  </div>
+
+  <div class="side-panel side-panel--right" id="panelRight">
+    <div class="sp-head">
+      <span class="sp-title" id="spRightTitle">Sua Evolução Unificada</span>
+    </div>
+    <div class="sp-body" id="spRightBody">
+      <div class="sp-empty">Carregando estatísticas...</div>
+    </div>
+  </div>
+
+  <div style="display:none" aria-hidden="true">
+    <div class="beka-context-hint" id="bekaContextHint"></div>
+    <div id="topbar-dashboard" class="topbar-actions"></div>
+    <div id="topbar-fin"        class="topbar-actions"></div>
+    <div id="topbar-pessoal"    class="topbar-actions"></div>
+    <div id="topbar-trabalho"   class="topbar-actions"></div>
+    <div id="topbar-saude"      class="topbar-actions"></div>
+    <div id="topbar-social"     class="topbar-actions"></div>
+    <div id="topbar-financeiro" class="topbar-actions"></div>
+    <div id="content-wrap">
+      <div id="main-scroll">
+        <section class="sec-area" id="sec-pessoal"    data-area="pessoal"></section>
+        <section class="sec-area" id="sec-trabalho"   data-area="trabalho">   <div id="vw-trabalho"></div></section>
+        <section class="sec-area" id="sec-saude"      data-area="saude">      <div id="vw-saude"></div></section>
+        <section class="sec-area" id="sec-social"     data-area="social">     <div id="vw-social"></div></section>
+        <section class="sec-area" id="sec-financeiro" data-area="financeiro"> <div id="vw-fin"><div id="finView"></div></div></section>
+      </div>
+    </div>
+    <div id="nav-dots">
+      <div class="nav-dot active" data-area="pessoal"    data-acao="goView" data-args='["pessoal"]'></div>
+      <div class="nav-dot"        data-area="trabalho"   data-acao="goView" data-args='["trabalho"]'></div>
+      <div class="nav-dot"        data-area="saude"      data-acao="goView" data-args='["saude"]'></div>
+      <div class="nav-dot"        data-area="social"     data-acao="goView" data-args='["social"]'></div>
+      <div class="nav-dot"        data-area="financeiro" data-acao="goView" data-args='["financeiro"]'></div>
+    </div>
+  </div>
+
+</div>
+
+<span id="statusPill" style="display:none;">em espera</span>
+
+<div class="beka-panel" id="bekaPanel" aria-hidden="true"></div>
+
+<div class="beka-bubble" id="bekaBubble"></div>
+
+<div class="beka-widget" id="bekaWidget" style="display:none">
+  <button class="beka-widget-btn" id="avatarCore" title="Beka (Alt+Space)"></button>
+</div>
+
+<div class="voice-overlay" id="voiceOverlay">
+  <div class="vo-center">
+    <div class="vo-ball-wrap">
+      <div class="vo-ring vo-ring-1"></div>
+      <div class="vo-ring vo-ring-2"></div>
+      <div class="vo-ring vo-ring-3"></div>
+      <div class="vo-ball"></div>
+    </div>
+    <div class="vo-label">ouvindo...</div>
+  </div>
+</div>
+
+<div style="display:none;" aria-hidden="true">
+  <span   id="bst"></span>
+  <span   id="wico"></span>
+  <span   id="wtxt"></span>
+</div>
+
+<div class="kb-modal-ov" id="newsOverviewOv" style="display:none;" data-acao="closeNewsOverview" data-so-fundo>
+  <div class="kb-modal" style="max-width:780px;width:94%;max-height:85vh;overflow-y:auto;">
+    <div class="kb-modal-header">
+      <div>
+        <div class="kb-modal-label" style="font-size:13px;">📰 Radar · Notícias</div>
+        <div id="newsOverviewMeta" style="font-size:11px;color:var(--muted);margin-top:3px;"></div>
+      </div>
+      <button class="kb-modal-close" data-acao="closeNewsOverview">✕</button>
+    </div>
+    <div id="newsOverviewBody"></div>
+  </div>
+</div>
+
+<div class="kb-coluna-ov" id="kbColunaOv" style="display:none;" data-acao="fecharColunaJanela" data-so-fundo>
+  <div class="kb-coluna-janela bk-flutuante" id="kbColunaJanela" role="dialog" aria-labelledby="kbColunaTitulo">
+    <div class="kb-coluna-topo">
+      <div>
+        <div class="kb-coluna-proj" id="kbColunaProj"></div>
+        <div class="kb-coluna-titulo" id="kbColunaTitulo"></div>
+      </div>
+      <button class="kb-modal-close" data-acao="fecharColunaJanela" title="Fechar">✕</button>
+    </div>
+    <div class="kb-coluna-lista" id="kbColunaBody"></div>
+  </div>
+</div>
+
+<div class="kb-modal-ov" id="newsModalOv" style="display:none;" data-acao="closeNewsModal" data-so-fundo>
+  <div class="kb-modal" style="max-width:460px;width:92%;max-height:82vh;overflow-y:auto;">
+    <div class="kb-modal-header">
+      <span class="kb-modal-label" id="newsModalSource">📰 Notícia</span>
+      <button class="kb-modal-close" data-acao="closeNewsModal">✕</button>
+    </div>
+    <img id="newsModalImage" src="" style="width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-bottom:10px;display:none;">
+    <div id="newsModalTitle" style="font-size:16px;font-weight:700;line-height:1.3;margin-bottom:6px;"></div>
+    <div id="newsModalMeta" style="font-size:11px;color:var(--muted);margin-bottom:10px;"></div>
+    <div id="newsModalDesc" style="font-size:13px;line-height:1.5;margin-bottom:16px;white-space:pre-line;"></div>
+    <a id="newsModalLink" href="#" target="_blank" rel="noopener" class="kb-modal-save"
+       style="display:block;text-align:center;text-decoration:none;">Ler matéria completa ↗</a>
+  </div>
+</div>
+
+<div class="kb-modal-ov" id="emailModalOv" style="display:none;" data-acao="closeEmailModal" data-so-fundo>
+  <div class="kb-modal" style="max-width:780px;width:94%;max-height:85vh;overflow-y:auto;">
+    <div class="kb-modal-header">
+      <div>
+        <div class="kb-modal-label" style="font-size:13px;">📧 Gmail</div>
+        <div id="emailModalAccount" style="font-size:11px;color:var(--muted);margin-top:3px;"></div>
+      </div>
+      <button class="kb-modal-close" data-acao="closeEmailModal">✕</button>
+    </div>
+    <div id="emailModalBody"></div>
+  </div>
+</div>
+
+<div class="kb-modal-ov" id="settingsOv" style="display:none;" data-acao="closeSettings" data-so-fundo>
+  <div class="kb-modal settings-modal" style="max-width:640px;width:94%;max-height:85vh;padding:0;gap:0;overflow:hidden;">
+    <div class="kb-modal-header" style="padding:14px 18px;flex-shrink:0;border-bottom:1px solid var(--border);">
+      <span class="kb-modal-label">Configurações</span>
+      <button class="kb-modal-close" data-acao="closeSettings">✕</button>
+    </div>
+    <div style="display:flex;flex:1;min-height:0;">
+      <div class="settings-nav">
+        <div class="settings-nav-grupo">Você</div>
+        <button class="settings-nav-item" data-tab="pessoal" data-acao="_switchSettingsTab" data-args='["pessoal"]'><svg class="settings-nav-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Perfil</span></button>
+        <div class="settings-nav-grupo">Beka</div>
+        <button class="settings-nav-item" data-tab="conversa" data-acao="_switchSettingsTab" data-args='["conversa"]'><svg class="settings-nav-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Conversa</span></button>
+        <button class="settings-nav-item" data-tab="voz" data-acao="_switchSettingsTab" data-args='["voz"]'><svg class="settings-nav-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Voz e escuta</span></button>
+        <button class="settings-nav-item" data-tab="avisos" data-acao="_switchSettingsTab" data-args='["avisos"]'><svg class="settings-nav-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16V11a6 6 0 0 0-12 0v5l-2 2h16zM10 21h4"/></svg><span>Avisos</span></button>
+        <button class="settings-nav-item" data-tab="aparencia" data-acao="_switchSettingsTab" data-args='["aparencia"]'><svg class="settings-nav-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg><span>Aparência</span></button>
+        <div class="settings-nav-grupo">Aparelhos e contas</div>
+        <button class="settings-nav-item" data-tab="bluetooth" data-acao="_switchSettingsTab" data-args='["bluetooth"]'><svg class="settings-nav-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg><span>Bluetooth</span></button>
+        <button class="settings-nav-item" data-tab="conexoes" data-acao="_switchSettingsTab" data-args='["conexoes"]'><svg class="settings-nav-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Conexões</span></button>
+        <button class="settings-nav-item" data-tab="chaves" data-acao="_switchSettingsTab" data-args='["chaves"]'><svg class="settings-nav-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg><span>Chaves API</span></button>
+        <div class="settings-nav-grupo">Dados</div>
+        <button class="settings-nav-item" data-tab="memoria" data-acao="_switchSettingsTab" data-args='["memoria"]'><svg class="settings-nav-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h0V4zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3V4z"/></svg><span>Memória</span></button>
+        <button class="settings-nav-item" data-tab="consumo" data-acao="_switchSettingsTab" data-args='["consumo"]'><svg class="settings-nav-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>Consumo</span></button>
+      </div>
+      <div class="settings-content">
+
+        <div class="settings-pane" data-pane="pessoal">
+          <div style="display:flex;gap:8px;">
+            <div style="flex:1">
+              <div class="kb-modal-label" style="margin-bottom:6px;font-size:12px;opacity:.7;">Seu nome</div>
+              <input class="kb-modal-title-input" id="settNome" type="text" placeholder="Ex: Maria">
+            </div>
+            <div style="flex:1">
+              <div class="kb-modal-label" style="margin-bottom:6px;font-size:12px;opacity:.7;">Idade</div>
+              <input class="kb-modal-title-input" id="settIdade" type="number" min="0" max="120" placeholder="Ex: 28">
+            </div>
+          </div>
+          <div>
+            <div class="kb-modal-label" style="margin-bottom:6px;font-size:12px;opacity:.7;">Cidade (clima)</div>
+            <input class="kb-modal-title-input" id="settCidade" type="text" placeholder="Ex: São Paulo">
+          </div>
+          <div>
+            <div class="kb-modal-label" style="margin-bottom:6px;font-size:12px;opacity:.7;">E-mail</div>
+            <input class="kb-modal-title-input" id="settEmail" type="text" readonly
+                   placeholder="Conecte sua conta Google (aba Conexões)"
+                   style="opacity:.75;cursor:default;">
+          </div>
+        </div>
+
+        <div class="settings-pane" data-pane="bluetooth" style="display:none">
+          <div class="sk-section-title">Saída de som</div>
+          <div class="sk-live-row">
+            <div class="kb-modal-label" style="font-size:12px;opacity:.7;">Voz e sons da Beka</div>
+            <select id="saidaSomSelect" class="kb-modal-title-input" style="cursor:pointer;max-width:240px;" title="Saída de som da Beka" data-acao-focus="bekaAtualizarSaidasSom" data-acao-change="bekaSetSaidaSom" data-args-change='[{"$":"valor"}]'>
+              <option value="">Som do PC</option>
+            </select>
+          </div>
+          <div class="sk-section-title">Conectados</div>
+          <div id="btLista" class="bt-lista"></div>
+          <div class="sk-section-title" id="btSpotifyTitulo" hidden>No Spotify</div>
+          <div id="btSpotify" class="bt-lista" hidden></div>
+          <div class="sk-live-row">
+            <div class="sk-hint">Aparelho novo: pareie no Windows.</div>
+            <button type="button" class="bk-ativ-link" style="font-size:12px;" data-acao="bekaAbrirBluetoothWindows">Abrir Bluetooth do Windows</button>
+          </div>
+        </div>
+
+        <div class="settings-pane" data-pane="conversa" style="display:none">
+          <div class="sk-section-title">Modelo</div>
+          <div>
+            <select class="kb-modal-title-input" id="settBekaModel" style="cursor:pointer;">
+              <option value="auto">Automático (recomendado)</option>
+              <option value="haiku">Sempre Haiku 5.5 (mais rápido e barato)</option>
+              <option value="sonnet">Sempre Sonnet 5.5 (mais capaz, mais caro)</option>
+            </select>
+            <div class="sk-hint">No Automático, pedidos simples vão pro Haiku e os difíceis pro Sonnet.</div>
+          </div>
+          
+          <div id="personalidadeSettings"></div>
+        </div>
+
+        <div class="settings-pane" data-pane="voz" style="display:none">
+          <div class="sk-section-title">Voz</div>
+          <div>
+            <div class="kb-modal-label" style="margin-bottom:6px;font-size:12px;opacity:.7;">Provedor</div>
+            <select class="kb-modal-title-input" id="settVoiceProvider" style="cursor:pointer;">
+              <option value="elevenlabs">ElevenLabs</option>
+            </select>
+          </div>
+          <div>
+            <div class="sk-head" style="margin-bottom:6px;">
+              <span class="kb-modal-label" style="font-size:12px;opacity:.7;">ID da voz</span>
+              <span class="sk-status sk-muted" data-sk-status="voice">Não configurado</span>
+            </div>
+            <input class="kb-modal-title-input" id="settVoiceId" type="text" autocomplete="off" spellcheck="false"
+                   placeholder="Cole o ID da voz" style="font-family:monospace;font-size:12px;letter-spacing:.4px;">
+            <div class="sk-hint">ElevenLabs → Minhas vozes → ⋯ → Copiar ID da voz</div>
+          </div>
+          <div class="sk-test-row">
+            <button type="button" class="kb-modal-save sk-btn-ghost" id="voiceTestBtn" data-acao="bekaTestVoiceFromSettings">Testar voz</button>
+            <span id="voiceTestStatus" class="sk-test-status"></span>
+          </div>
+          <div class="sk-hint" id="voiceMutedNote" hidden>A voz está desligada no menu. O teste toca mesmo assim.</div>
+          <div class="sk-section-title">Escuta</div>
+          <div>
+            <div class="kb-modal-label" style="margin-bottom:6px;font-size:12px;opacity:.7;">Provedor</div>
+            <select class="kb-modal-title-input" id="settSttProvider" style="cursor:pointer;" data-acao-change="bekaSetSttProvider" data-args-change='[{"$":"valor"}]'>
+              <option value="elevenlabs">ElevenLabs Scribe (o texto aparece enquanto você fala)</option>
+              <option value="groq">Groq Whisper (transcreve quando você termina de falar)</option>
+            </select>
+          </div>
+          <div class="sk-live-row">
+            <div>
+              <div class="kb-modal-label" style="font-size:12px;opacity:.7;">Usar o outro se falhar</div>
+            </div>
+            <label class="wa-toggle sk-live-toggle" title="Usar o outro se falhar">
+              <input type="checkbox" id="sttReservaToggle" checked data-acao-change="bekaSetSttReserva" data-args-change='[{"$":"marcado"}]'>
+              <span class="wa-toggle-slider"></span>
+            </label>
+          </div>
+          <div class="sk-warn" id="sttAviso" hidden></div>
+          
+          <div id="vocabularioSettings"></div>
+          
+          <div class="sk-section-title" id="ativacaoSecao">Ativação</div>
+          <div class="sk-live-row">
+            <div>
+              <div class="kb-modal-label" style="font-size:12px;opacity:.7;">Ouvir “Ei, Beka” e “Bom dia, Beka”</div>
+              <div class="sk-hint">Reconhecido no seu computador: o áudio não vai pra internet.</div>
+            </div>
+            <label class="wa-toggle sk-live-toggle" title="Ouvir “Ei, Beka” e “Bom dia, Beka”">
+              <input type="checkbox" id="ativacaoToggle" data-acao-change="bekaSetAtivacao" data-args-change='[{"$":"marcado"}]'>
+              <span class="wa-toggle-slider"></span>
+            </label>
+          </div>
+          <div class="sk-hint bk-ativ-status"><span id="ativacaoStatus"></span> <button type="button" class="bk-ativ-link" id="ativacaoApagarBtn" data-acao="bekaAtivacaoApagar" hidden>Apagar detector</button></div>
+          <div class="sk-live-row">
+            <div>
+              <div class="kb-modal-label" style="font-size:12px;opacity:.7;">Duas palmas</div>
+            </div>
+            <label class="wa-toggle sk-live-toggle" title="Duas palmas">
+              <input type="checkbox" id="palmasToggle" data-acao-change="bekaSetPalmas" data-args-change='[{"$":"marcado"}]'>
+              <span class="wa-toggle-slider"></span>
+            </label>
+          </div>
+          <div class="sk-live-row">
+            <div>
+              <div class="kb-modal-label" style="font-size:12px;opacity:.7;">Ativação antiga</div>
+              <div class="sk-hint">Use se a nova estiver falhando.</div>
+            </div>
+            <label class="wa-toggle sk-live-toggle" title="Ativação antiga">
+              <input type="checkbox" id="ativacaoAntigaToggle" data-acao-change="bekaSetAtivacaoAntiga" data-args-change='[{"$":"marcado"}]'>
+              <span class="wa-toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-pane" data-pane="avisos" style="display:none">
+          <div class="sk-live-row" style="border-top:0;padding-top:0;">
+            <div>
+              <div class="kb-modal-label" style="font-size:12px;opacity:.7;">A Beka avisa por conta própria</div>
+              <div class="sk-hint">No máximo uma vez por dia cada aviso.</div>
+            </div>
+            <label class="wa-toggle sk-live-toggle" title="A Beka avisa por conta própria">
+              <input type="checkbox" id="proLigadaToggle" data-acao-change="bekaProSetLigada" data-args-change='[{"$":"marcado"}]'>
+              <span class="wa-toggle-slider"></span>
+            </label>
+          </div>
+          <div class="bk-pro" id="proBloco">
+            <div class="bk-pro-itens">
+              <div class="bk-pro-item">
+                <label class="wa-toggle" title="Compromisso chegando"><input type="checkbox" id="proItem_evento" data-acao-change="bekaProSetItem" data-args-change='["evento","ligado",{"$":"marcado"}]'><span class="wa-toggle-slider"></span></label>
+                <div class="bk-pro-txt"><div class="bk-pro-nome">Compromisso chegando</div><div class="sk-hint">Antes de cada compromisso.</div></div>
+                <select class="kb-modal-title-input bk-pro-campo" id="proMin_evento" aria-label="Minutos antes" data-acao-change="bekaProSetItem" data-args-change='["evento","minutos",{"$":"valor"}]'><option value="5">5 min antes</option><option value="10">10 min antes</option><option value="15">15 min antes</option><option value="30">30 min antes</option></select>
+              </div>
+              <div class="bk-pro-item">
+                <label class="wa-toggle" title="Tarefas do dia"><input type="checkbox" id="proItem_tarefas" data-acao-change="bekaProSetItem" data-args-change='["tarefas","ligado",{"$":"marcado"}]'><span class="wa-toggle-slider"></span></label>
+                <div class="bk-pro-txt"><div class="bk-pro-nome">Tarefas do dia</div><div class="sk-hint">Tarefas de hoje em aberto.</div></div>
+                <input type="time" class="kb-modal-title-input bk-pro-campo" id="proHora_tarefas" aria-label="A partir de" data-acao-change="bekaProSetItem" data-args-change='["tarefas","hora",{"$":"valor"}]'>
+              </div>
+              <div class="bk-pro-item">
+                <label class="wa-toggle" title="Água"><input type="checkbox" id="proItem_agua" data-acao-change="bekaProSetItem" data-args-change='["agua","ligado",{"$":"marcado"}]'><span class="wa-toggle-slider"></span></label>
+                <div class="bk-pro-txt"><div class="bk-pro-nome">Água</div><div class="sk-hint">Abaixo da meta, de 4 em 4 horas.</div></div>
+                <input type="time" class="kb-modal-title-input bk-pro-campo" id="proHora_agua" aria-label="A partir de" data-acao-change="bekaProSetItem" data-args-change='["agua","hora",{"$":"valor"}]'>
+              </div>
+              <div class="bk-pro-item">
+                <label class="wa-toggle" title="Treino"><input type="checkbox" id="proItem_treino" data-acao-change="bekaProSetItem" data-args-change='["treino","ligado",{"$":"marcado"}]'><span class="wa-toggle-slider"></span></label>
+                <div class="bk-pro-txt"><div class="bk-pro-nome">Treino</div><div class="sk-hint">Treino de hoje sem registro.</div></div>
+                <input type="time" class="kb-modal-title-input bk-pro-campo" id="proHora_treino" aria-label="A partir de" data-acao-change="bekaProSetItem" data-args-change='["treino","hora",{"$":"valor"}]'>
+              </div>
+              <div class="bk-pro-item">
+                <label class="wa-toggle" title="Saúde do dia"><input type="checkbox" id="proItem_saude" data-acao-change="bekaProSetItem" data-args-change='["saude","ligado",{"$":"marcado"}]'><span class="wa-toggle-slider"></span></label>
+                <div class="bk-pro-txt"><div class="bk-pro-nome">Saúde do dia</div><div class="sk-hint">Remédios, sono e meditação sem registro.</div></div>
+                <input type="time" class="kb-modal-title-input bk-pro-campo" id="proHora_saude" aria-label="A partir de" data-acao-change="bekaProSetItem" data-args-change='["saude","hora",{"$":"valor"}]'>
+              </div>
+              <div class="bk-pro-item">
+                <label class="wa-toggle" title="OFX do Financeiro"><input type="checkbox" id="proItem_financeiro" data-acao-change="bekaProSetItem" data-args-change='["financeiro","ligado",{"$":"marcado"}]'><span class="wa-toggle-slider"></span></label>
+                <div class="bk-pro-txt"><div class="bk-pro-nome">OFX do Financeiro</div><div class="sk-hint">Banco ou cartão sem OFX há 5 dias.</div></div>
+                <input type="time" class="kb-modal-title-input bk-pro-campo" id="proHora_financeiro" aria-label="A partir de" data-acao-change="bekaProSetItem" data-args-change='["financeiro","hora",{"$":"valor"}]'>
+              </div>
+              <div class="bk-pro-item">
+                <label class="wa-toggle" title="Organizar o financeiro"><input type="checkbox" id="proItem_organizar" data-acao-change="bekaProSetItem" data-args-change='["organizar","ligado",{"$":"marcado"}]'><span class="wa-toggle-slider"></span></label>
+                <div class="bk-pro-txt"><div class="bk-pro-nome">Organizar o financeiro</div><div class="sk-hint">Categorias a definir, a cada 2 dias.</div></div>
+                <input type="time" class="kb-modal-title-input bk-pro-campo" id="proHora_organizar" aria-label="A partir de" data-acao-change="bekaProSetItem" data-args-change='["organizar","hora",{"$":"valor"}]'>
+              </div>
+              <div class="bk-pro-item">
+                <label class="wa-toggle" title="WhatsApp sem resposta"><input type="checkbox" id="proItem_whatsapp" data-acao-change="bekaProSetItem" data-args-change='["whatsapp","ligado",{"$":"marcado"}]'><span class="wa-toggle-slider"></span></label>
+                <div class="bk-pro-txt"><div class="bk-pro-nome">WhatsApp sem resposta</div><div class="sk-hint">Uma conversa por vez (até 3 meses).</div></div>
+                <input type="time" class="kb-modal-title-input bk-pro-campo" id="proHora_whatsapp" aria-label="A partir de" data-acao-change="bekaProSetItem" data-args-change='["whatsapp","hora",{"$":"valor"}]'>
+              </div>
+              <div class="bk-pro-item">
+                <label class="wa-toggle" title="Gastos de ontem"><input type="checkbox" id="proItem_gastos_ontem" data-acao-change="bekaProSetItem" data-args-change='["gastos_ontem","ligado",{"$":"marcado"}]'><span class="wa-toggle-slider"></span></label>
+                <div class="bk-pro-txt"><div class="bk-pro-nome">Gastos de ontem</div><div class="sk-hint">Nenhum gasto lançado ontem.</div></div>
+                <input type="time" class="kb-modal-title-input bk-pro-campo" id="proHora_gastos_ontem" aria-label="A partir de" data-acao-change="bekaProSetItem" data-args-change='["gastos_ontem","hora",{"$":"valor"}]'>
+              </div>
+              <div class="bk-pro-item">
+                <label class="wa-toggle" title="Prazos vencidos"><input type="checkbox" id="proItem_prazos" data-acao-change="bekaProSetItem" data-args-change='["prazos","ligado",{"$":"marcado"}]'><span class="wa-toggle-slider"></span></label>
+                <div class="bk-pro-txt"><div class="bk-pro-nome">Prazos vencidos</div><div class="sk-hint">Cards e tarefas com prazo vencido.</div></div>
+                <input type="time" class="kb-modal-title-input bk-pro-campo" id="proHora_prazos" aria-label="A partir de" data-acao-change="bekaProSetItem" data-args-change='["prazos","hora",{"$":"valor"}]'>
+              </div>
+              <div class="bk-pro-item">
+                <label class="wa-toggle" title="PR esperando seu "pode subir""><input type="checkbox" id="proItem_pr_parado" data-acao-change="bekaProSetItem" data-args-change='["pr_parado","ligado",{"$":"marcado"}]'><span class="wa-toggle-slider"></span></label>
+                <div class="bk-pro-txt"><div class="bk-pro-nome">PR esperando seu "pode subir"</div><div class="sk-hint">PR aberto há 1 dia ou mais.</div></div>
+                <input type="time" class="kb-modal-title-input bk-pro-campo" id="proHora_pr_parado" aria-label="A partir de" data-acao-change="bekaProSetItem" data-args-change='["pr_parado","hora",{"$":"valor"}]'>
+              </div>
+              <div class="bk-pro-item">
+                <label class="wa-toggle" title="Issues paradas"><input type="checkbox" id="proItem_issue_parada" data-acao-change="bekaProSetItem" data-args-change='["issue_parada","ligado",{"$":"marcado"}]'><span class="wa-toggle-slider"></span></label>
+                <div class="bk-pro-txt"><div class="bk-pro-nome">Issues paradas</div><div class="sk-hint">Sem andar há 7 dias ou mais.</div></div>
+                <input type="time" class="kb-modal-title-input bk-pro-campo" id="proHora_issue_parada" aria-label="A partir de" data-acao-change="bekaProSetItem" data-args-change='["issue_parada","hora",{"$":"valor"}]'>
+              </div>
+              <div class="bk-pro-item">
+                <label class="wa-toggle" title="Relatórios vencidos"><input type="checkbox" id="proItem_relatorio" data-acao-change="bekaProSetItem" data-args-change='["relatorio","ligado",{"$":"marcado"}]'><span class="wa-toggle-slider"></span></label>
+                <div class="bk-pro-txt"><div class="bk-pro-nome">Relatórios vencidos</div><div class="sk-hint">Vencido e sem entregue.</div></div>
+                <input type="time" class="kb-modal-title-input bk-pro-campo" id="proHora_relatorio" aria-label="A partir de" data-acao-change="bekaProSetItem" data-args-change='["relatorio","hora",{"$":"valor"}]'>
+              </div>
+              <div class="bk-pro-item">
+                <label class="wa-toggle" title="Clientes sem retorno"><input type="checkbox" id="proItem_cliente" data-acao-change="bekaProSetItem" data-args-change='["cliente","ligado",{"$":"marcado"}]'><span class="wa-toggle-slider"></span></label>
+                <div class="bk-pro-txt"><div class="bk-pro-nome">Clientes sem retorno</div><div class="sk-hint">Pendência sem retorno há 7 dias.</div></div>
+                <input type="time" class="kb-modal-title-input bk-pro-campo" id="proHora_cliente" aria-label="A partir de" data-acao-change="bekaProSetItem" data-args-change='["cliente","hora",{"$":"valor"}]'>
+              </div>
+              <div class="bk-pro-item">
+                <label class="wa-toggle" title="Peso sem registro"><input type="checkbox" id="proItem_peso" data-acao-change="bekaProSetItem" data-args-change='["peso","ligado",{"$":"marcado"}]'><span class="wa-toggle-slider"></span></label>
+                <div class="bk-pro-txt"><div class="bk-pro-nome">Peso sem registro</div><div class="sk-hint">Sem registro há 7 dias.</div></div>
+                <input type="time" class="kb-modal-title-input bk-pro-campo" id="proHora_peso" aria-label="A partir de" data-acao-change="bekaProSetItem" data-args-change='["peso","hora",{"$":"valor"}]'>
+              </div>
+              <div class="bk-pro-item">
+                <label class="wa-toggle" title="Metas da semana"><input type="checkbox" id="proItem_metas" data-acao-change="bekaProSetItem" data-args-change='["metas","ligado",{"$":"marcado"}]'><span class="wa-toggle-slider"></span></label>
+                <div class="bk-pro-txt"><div class="bk-pro-nome">Metas da semana</div><div class="sk-hint">Treinos e calorias abaixo do ritmo.</div></div>
+                <input type="time" class="kb-modal-title-input bk-pro-campo" id="proHora_metas" aria-label="A partir de" data-acao-change="bekaProSetItem" data-args-change='["metas","hora",{"$":"valor"}]'>
+              </div>
+              <div class="bk-pro-item">
+                <label class="wa-toggle" title="E-mails importantes"><input type="checkbox" id="proItem_email" data-acao-change="bekaProSetItem" data-args-change='["email","ligado",{"$":"marcado"}]'><span class="wa-toggle-slider"></span></label>
+                <div class="bk-pro-txt"><div class="bk-pro-nome">E-mails importantes</div><div class="sk-hint">Importante ou com estrela, não lido.</div></div>
+                <input type="time" class="kb-modal-title-input bk-pro-campo" id="proHora_email" aria-label="A partir de" data-acao-change="bekaProSetItem" data-args-change='["email","hora",{"$":"valor"}]'>
+              </div>
+              <div class="bk-pro-item">
+                <label class="wa-toggle" title="Post no LinkedIn"><input type="checkbox" id="proItem_linkedin" data-acao-change="bekaProSetItem" data-args-change='["linkedin","ligado",{"$":"marcado"}]'><span class="wa-toggle-slider"></span></label>
+                <div class="bk-pro-txt"><div class="bk-pro-nome">Post no LinkedIn</div><div class="sk-hint">Entrou algo na main e faz dias sem post.</div></div>
+                <input type="time" class="kb-modal-title-input bk-pro-campo" id="proHora_linkedin" aria-label="A partir de" data-acao-change="bekaProSetItem" data-args-change='["linkedin","hora",{"$":"valor"}]'>
+              </div>
+            </div>
+            <div class="bk-pro-linha">
+              <span class="bk-pro-rot">No máximo um aviso a cada</span>
+              <select class="kb-modal-title-input bk-pro-campo" id="proIntervalo" aria-label="Intervalo mínimo" data-acao-change="bekaProSetLimite" data-args-change='["intervaloMin",{"$":"valor"}]'>
+                <option value="60">1 hora</option><option value="90">1h30</option><option value="120">2 horas</option><option value="180">3 horas</option><option value="240">4 horas</option>
+              </select>
+            </div>
+                        <div class="bk-pro-linha">
+              <span class="bk-pro-rot">Silêncio das</span>
+              <input type="time" class="kb-modal-title-input bk-pro-campo" id="proSilDe" aria-label="Silêncio começa" data-acao-change="bekaProSetLimite" data-args-change='["silencioDe",{"$":"valor"}]'>
+              <span class="bk-pro-rot">às</span>
+              <input type="time" class="kb-modal-title-input bk-pro-campo" id="proSilAte" aria-label="Silêncio termina" data-acao-change="bekaProSetLimite" data-args-change='["silencioAte",{"$":"valor"}]'>
+            </div>
+          </div>
+          <div class="bk-pro-np">
+            <div class="bk-pro-linha">
+              <span class="kb-modal-label" style="font-size:12px;opacity:.7;">Não perturbe</span>
+              <span class="sk-hint" id="proNpStatus"></span>
+            </div>
+            <div class="bk-pro-botoes">
+              <button type="button" class="bk-pro-btn" data-acao="bekaNaoPerturbe" data-args='["1h"]'>Por 1 hora</button>
+              <button type="button" class="bk-pro-btn" data-acao="bekaNaoPerturbe" data-args='["amanha"]'>Até amanhã</button>
+              <button type="button" class="bk-pro-btn" data-acao="bekaNaoPerturbe" data-args='["sempre"]'>Até eu desligar</button>
+              <button type="button" class="bk-pro-btn" id="proNpDesligar" data-acao="bekaNaoPerturbe" data-args='["desligar"]' hidden>Desligar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-pane" data-pane="aparencia" style="display:none">
+          <div class="sk-live-row" style="border-top:0;padding-top:0;align-items:center;">
+            <div class="kb-modal-label" style="font-size:12px;opacity:.7;">Tema</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-size:11px;color:var(--muted);">Claro</span>
+              <div class="toggle-switch">
+                <input class="checkbox" type="checkbox" id="themeBtn" data-acao-change="setTheme" data-args-change='[{"$":"marcado"}]'>
+                <label class="switch-label" for="themeBtn">
+                  <span class="ts-moon">☾</span>
+                  <span class="ts-sun">☀</span>
+                  <span class="ts-ball"></span>
+                </label>
+              </div>
+              <span style="font-size:11px;color:var(--muted);">Escuro</span>
+            </div>
+          </div>
+          <div class="sk-live-row">
+            <div>
+              <div class="kb-modal-label" style="font-size:12px;opacity:.7;">Mostrar cartões enquanto fala</div>
+            </div>
+            <label class="wa-toggle sk-live-toggle" title="Mostrar cartões enquanto fala">
+              <input type="checkbox" id="apresentacaoToggle" checked data-acao-change="bekaSetApresentacao" data-args-change='[{"$":"marcado"}]'>
+              <span class="wa-toggle-slider"></span>
+            </label>
+          </div>
+          <div class="sk-live-row">
+            <div>
+              <div class="kb-modal-label" style="font-size:12px;opacity:.7;">Reduzir movimento</div>
+            </div>
+            <label class="wa-toggle sk-live-toggle" title="Reduzir movimento">
+              <input type="checkbox" id="reduzirMovimentoToggle" data-acao-change="bekaSetReduzirMovimento" data-args-change='[{"$":"marcado"}]'>
+              <span class="wa-toggle-slider"></span>
+            </label>
+          </div>
+          <div class="sk-live-row">
+            <div>
+              <div class="kb-modal-label" style="font-size:12px;opacity:.7;">Efeito sonoro nas ações</div>
+            </div>
+            <label class="wa-toggle sk-live-toggle" title="Efeito sonoro nas ações">
+              <input type="checkbox" id="somToggle" checked data-acao-change="bekaSetSom" data-args-change='[{"$":"marcado"}]'>
+              <span class="wa-toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-pane" data-pane="chaves" style="display:none">
+          <div class="sk-intro">Campo vazio mantém a chave salva.</div>
+          <div class="sk-card">
+            <div class="sk-head">
+              <span class="sk-title">Cérebro — Claude (Anthropic)</span>
+              <span class="sk-status sk-muted" data-sk-status="claude">Não configurado</span>
+            </div>
+            <div class="sk-desc">Gera as respostas e o raciocínio da Beka.</div>
+            <div class="sk-field">
+              <input class="kb-modal-title-input sk-input" id="apiKeyVisible" type="password"
+                     autocomplete="off" spellcheck="false" data-empty-placeholder="Cole sua chave (sk-ant-...)"
+                     placeholder="Cole sua chave (sk-ant-...)">
+              <button type="button" class="sk-eye" hidden aria-label="Mostrar o que você digitou"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <div class="sk-hint">Prefixo <code>sk-ant-</code> · console.anthropic.com → API Keys</div>
+          </div>
+          <div class="sk-card">
+            <div class="sk-head">
+              <span class="sk-title">Escuta — Groq</span>
+              <span class="sk-status sk-muted" data-sk-status="groq">Não configurado</span>
+            </div>
+            <div class="sk-desc">Transcreve o que você fala (Whisper).</div>
+            <div class="sk-field">
+              <input class="kb-modal-title-input sk-input" id="voiceKeyVisible" type="password"
+                     autocomplete="off" spellcheck="false" data-empty-placeholder="Cole sua chave (gsk_...)"
+                     placeholder="Cole sua chave (gsk_...)">
+              <button type="button" class="sk-eye" hidden aria-label="Mostrar o que você digitou"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <div class="sk-hint">Prefixo <code>gsk_</code> · console.groq.com → API Keys</div>
+          </div>
+          <div class="sk-card">
+            <div class="sk-head">
+              <span class="sk-title">Voz principal — ElevenLabs</span>
+              <span class="sk-status sk-muted" data-sk-status="eleven">Não configurado</span>
+            </div>
+            <div class="sk-desc">Voz da Beka e escuta enquanto você fala (a chave precisa de acesso a Fala para Texto).</div>
+            <div class="sk-field">
+              <input class="kb-modal-title-input sk-input" id="elevenKeyInput" type="password"
+                     autocomplete="off" spellcheck="false" data-empty-placeholder="Cole sua chave (sk_...)"
+                     placeholder="Cole sua chave (sk_...)">
+              <button type="button" class="sk-eye" hidden aria-label="Mostrar o que você digitou"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <div class="sk-hint">Prefixo <code>sk_</code> · elevenlabs.io → Developers → API Keys</div>
+            <div class="sk-hint" id="elevenKeySource"></div>
+            <div class="sk-warn" id="elevenEncWarn" hidden>Este sistema não oferece criptografia segura agora. Por segurança, a chave não será salva.</div>
+            <a href="#" class="sk-link" id="elevenKeyClear" hidden data-acao="bekaSettingsClearVoiceKey">Remover chave salva</a>
+            <div class="sk-hint">O ID da voz fica em Voz e escuta.</div>
+          </div>
+          <div class="sk-card">
+            <div class="sk-head">
+              <span class="sk-title">Voz reserva — ElevenLabs</span>
+              <span class="sk-status sk-muted" data-sk-status="reserva">Não configurado</span>
+            </div>
+            <div class="sk-desc">Segunda conta com a voz clonada. Entra quando os créditos da principal acabam.</div>
+            <div class="sk-field">
+              <input class="kb-modal-title-input sk-input" id="reservaKeyInput" type="password"
+                     autocomplete="off" spellcheck="false" data-empty-placeholder="Chave da conta reserva (sk_...)"
+                     placeholder="Chave da conta reserva (sk_...)">
+              <button type="button" class="sk-eye" hidden aria-label="Mostrar o que você digitou"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <input class="kb-modal-title-input" id="reservaVoiceId" type="text" autocomplete="off" spellcheck="false"
+                   placeholder="ID da voz na conta reserva" style="font-family:monospace;font-size:12px;letter-spacing:.4px;margin-top:6px;">
+            <div class="sk-hint">Prefixo <code>sk_</code> · elevenlabs.io → Developers → API Keys (da conta reserva). O ID: Vozes → Minhas vozes → ⋯ → Copiar ID da voz.</div>
+            <div class="sk-hint" id="reservaSource"></div>
+            <a href="#" class="sk-link" id="reservaClear" hidden data-acao="bekaSettingsClearReserva">Remover a voz reserva</a>
+          </div>
+          <div class="sk-card">
+            <div class="sk-head">
+              <span class="sk-title">Notícias — GNews</span>
+              <span class="sk-status sk-muted" data-sk-status="gnews">Não configurado</span>
+            </div>
+            <div class="sk-desc">Busca as notícias do Radar e do bom dia.</div>
+            <div class="sk-field">
+              <input class="kb-modal-title-input sk-input" id="gnewsApiKeyVisible" type="password"
+                     autocomplete="off" spellcheck="false" data-empty-placeholder="Cole sua chave do GNews.io"
+                     placeholder="Cole sua chave do GNews.io">
+              <button type="button" class="sk-eye" hidden aria-label="Mostrar o que você digitou"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <div class="sk-hint">Sem prefixo · gnews.io → Dashboard</div>
+            <button id="gnewsTestBtn" class="kb-modal-save" style="width:100%;margin-top:8px;background:var(--surface);color:var(--text);border:1px solid var(--border);" data-acao="testGnewsConnection">
+              Testar conexão
+            </button>
+            <div id="gnewsStatus" style="margin-top:6px;font-size:11px;opacity:.5;text-align:center;"></div>
+          </div>
+          <div class="sk-card">
+            <div class="sk-head">
+              <span class="sk-title">Projetos — GitHub</span>
+              <span class="sk-status sk-muted" data-sk-status="github">Não configurado</span>
+            </div>
+            <div class="sk-desc">Move os cards dos Projetos sozinho: issue, PR e merge. Sem token, só repositório público.</div>
+            <div class="sk-field">
+              <input class="kb-modal-title-input sk-input" id="githubTokenVisible" type="password"
+                     autocomplete="off" spellcheck="false" data-empty-placeholder="Cole seu token do GitHub"
+                     placeholder="Cole seu token do GitHub">
+              <button type="button" class="sk-eye" hidden aria-label="Mostrar o que você digitou"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <div class="sk-hint">github.com → Settings → Developer settings → Fine-grained tokens · Issues: Read and write (pra Beka criar issues) · Pull requests: Read-only</div>
+          </div>
+          <div class="sk-foot">Tudo fica só neste computador. As chaves ficam criptografadas pelo sistema, num cofre do app, e nunca voltam para esta tela.</div>
+        </div>
+
+        <div class="settings-pane" data-pane="conexoes" style="display:none">
+          <div>
+            <div class="kb-modal-label" style="margin-bottom:8px;font-size:12px;opacity:.7;">Google Agenda, Tasks &amp; Gmail</div>
+            <input class="kb-modal-title-input" id="settGoogleClientId" type="text" autocomplete="off" spellcheck="false"
+                   placeholder="Client ID do Google (….apps.googleusercontent.com)"
+                   style="font-family:monospace;font-size:12px;letter-spacing:.2px;margin-bottom:4px;">
+            <div id="googleClientIdStatus" style="font-size:10.5px;line-height:1.4;opacity:.6;margin-bottom:8px;"></div>
+            <input class="kb-modal-title-input" id="settGoogleClientSecret" type="password" autocomplete="off" spellcheck="false"
+                   placeholder="Client Secret do Google (GOCSPX-…)"
+                   style="font-family:monospace;font-size:12px;letter-spacing:.2px;margin-bottom:4px;">
+            <div id="googleClientSecretStatus" style="font-size:10.5px;line-height:1.4;opacity:.6;margin-bottom:8px;">Fica no cofre do app.</div>
+            
+            <ul id="googleContasLista" class="gc-lista" aria-label="Contas Google conectadas" hidden></ul>
+            <button id="googleAddBtn" type="button" class="kb-modal-save" style="width:100%;background:var(--surface);color:var(--text);border:1px solid var(--border);">
+              Conectar conta Google
+            </button>
+            <div id="googleStatus" class="gc-status" role="status" aria-live="polite"></div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:12px;">
+            <div class="kb-modal-label" style="margin-bottom:8px;font-size:12px;opacity:.7;">Navegador dos links</div>
+            <select class="kb-modal-title-input" id="settBrowserPref" style="cursor:pointer;width:100%;">
+              <option value="system">Padrão do sistema</option>
+              <option value="chrome">Google Chrome</option>
+              <option value="edge">Microsoft Edge</option>
+              <option value="firefox">Mozilla Firefox</option>
+              <option value="brave">Brave</option>
+            </select>
+            <div class="sk-hint">Use o navegador em que você já está logada no Gmail.</div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:12px;">
+            <div class="kb-modal-label" style="margin-bottom:8px;font-size:12px;opacity:.7;">Spotify</div>
+            <input class="kb-modal-title-input" id="spClientId" type="text"
+                   placeholder="Client ID do Spotify"
+                   style="font-family:monospace;font-size:12px;letter-spacing:.4px;margin-bottom:8px;"
+                   data-acao-input="salvarSpotifyClientId">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span id="spStatus" style="font-size:12px;color:var(--muted);">Desconectado</span>
+              <button id="spConnectBtn" class="kb-modal-save"
+                      style="background:var(--surface);color:var(--text);border:1px solid var(--border);padding:4px 12px;font-size:12px;"
+                      data-acao="SpotifyPlayer.connect">Conectar Spotify</button>
+            </div>
+            <div style="margin-top:8px;font-size:10.5px;line-height:1.5;opacity:.55;">
+              No seu app em <a href="https://developer.spotify.com/dashboard" target="_blank" style="color:#1DB954;">developer.spotify.com/dashboard</a>,
+              cadastre este Redirect URI:
+              <code style="user-select:all;cursor:copy;padding:1px 5px;border-radius:5px;background:rgba(127,127,127,.15);"
+                    title="Clique para copiar"
+                    data-acao="copiarRedirectSpotify">http://127.0.0.1:8765/callback</code><br>
+              Requer Spotify Premium para a Beka controlar a reprodução.
+            </div>
+            <div id="spDisconnectWrap" style="display:none;text-align:center;margin-top:4px;">
+              <a href="#" data-acao="SpotifyPlayer.disconnect" style="font-size:11px;color:var(--muted);text-decoration:underline;cursor:pointer;">Desconectar Spotify</a>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:12px;">
+            <div class="kb-modal-label" style="margin-bottom:8px;font-size:12px;opacity:.7;">WhatsApp (pessoal e de trabalho)</div>
+            
+                        <div id="comunicacaoConexoes"></div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:12px;">
+            <div class="kb-modal-label" style="margin-bottom:6px;font-size:12px;opacity:.7;">Claude Code por trás</div>
+            <div class="sk-hint" style="margin-bottom:8px;">A pasta de cada projeto no computador. Missão com código só vai depois do seu "pode".</div>
+            <div id="ccFundoCfg"></div>
+          </div>
+        </div>
+
+        <div class="settings-pane" data-pane="memoria" style="display:none">
+          <div id="memoriaSettings"></div>
+        </div>
+
+        <div class="settings-pane" data-pane="consumo" style="display:none">
+          <div id="consumoSettings"></div>
+        </div>
+
+      </div>
+    </div>
+    <div class="kb-modal-footer" style="padding:12px 18px;flex-shrink:0;border-top:1px solid var(--border);">
+      <button class="kb-modal-save" data-acao="saveSettings">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div class="alm-ov" id="almOv">
+  <div class="alm-box">
+    <div class="alm-ico"   id="almIco">🔔</div>
+    <div class="alm-title" id="almTitle">Lembrete!</div>
+    <div class="alm-sub"   id="almSub"></div>
+    <div class="alm-btns">
+      <button class="btn-confirm" id="almDoneBtn" data-acao="dismissAlarm">✓ Já fiz!</button>
+      <button class="btn-snooze" data-acao="snoozeAlarm" data-args='[15]'>⏰ Lembrar em 15 min</button>
+      <button class="btn-snooze" data-acao="snoozeAlarm" data-args='[60]'>⏰ Lembrar em 1 hora</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <div class="tdot" id="tdot"></div>
+  <span id="tmsg"></span>
+</div>
+
+<div class="login-ov" id="loginOv" style="display:none;">
+  <div class="login-card">
+    <div class="login-hero">
+      <div class="login-orb-mount" id="loginOrbMount"></div>
+      <div class="login-brand">beka</div>
+    </div>
+    <h1 class="login-title" id="loginTitulo">Bem-vinda à Beka</h1>
+    <p class="login-sub" id="loginSub">Conecte suas duas contas Google. É uma vez só: depois eu mantenho o acesso sozinha.</p>
+
+    <div class="login-passos" id="loginPassos"></div>
+
+    <div class="login-or"><span>ou</span></div>
+
+    <button class="login-skip-btn" data-acao="skipLogin">Agora não</button>
+    <p class="login-skip-warn">Sem as duas contas, a agenda e os e-mails ficam parados.</p>
+  </div>
+</div>
+
+<script src="src/js/acoes.js"></script>
+<script src="assets/vendor/purify.min.js"></script>
+<script src="src/js/beka-state.js"></script>
+<script src="src/js/storage.js"></script>
+<script src="src/js/cofre.js"></script>
+<script src="src/js/confirmar.js"></script>
+<script src="src/js/memory.js"></script>
+<script src="src/js/notificacoes-iniciais.js"></script>
+<script src="src/js/preferencias.js"></script>
+<script src="src/js/ciclo.js"></script>
+<script src="src/js/dashboard.js"></script>
+<script src="src/js/calendar.js"></script>
+<script src="src/js/agenda.js"></script>
+<script src="src/js/financeiro.js"></script>
+<script src="src/js/fala-extenso.js"></script>
+<script src="src/js/speech-text.js"></script>
+
+<script src="src/js/escuta.js"></script>
+<script src="src/js/oferta.js"></script>
+<script src="src/js/legenda-fala.js"></script>
+<script src="src/js/saida-som.js"></script>
+<script src="src/js/voice.js"></script>
+<script src="src/js/spotify.js"></script>
+<script src="src/js/conversas.js"></script>
+<script src="src/js/diag.js"></script>
+<script src="src/js/som.js"></script>
+<script src="src/js/tela.js"></script>
+<script src="src/js/projetos-status.js"></script>
+<script src="src/js/projetos-github.js"></script>
+<script src="src/js/fala-fila.js"></script>
+<script src="src/js/menu-lateral.js"></script>
+<script src="src/js/inicio.js"></script>
+<script src="src/js/imagem-anexo.js"></script>
+<script src="src/js/ai.js"></script>
+<script src="src/js/clima.js"></script>
+<script src="src/js/google.js"></script>
+<script src="src/js/google-contas.js"></script>
+<script src="src/js/news.js"></script>
+<script src="src/js/registro-dados.js"></script>
+<script src="src/js/apresentacao.js"></script>
+<script src="src/js/palco.js"></script>
+<script src="src/js/foco.js"></script>
+<script src="src/js/ativacao.js"></script>
+<script src="src/js/espaco-livre.js"></script>
+<script src="src/js/settings-keys.js"></script>
+<script src="src/js/formato-whatsapp.js"></script>
+<script src="src/js/whatsapp-midia.js"></script>
+<script src="src/js/app.js"></script>
+<script src="src/js/onboarding.js"></script>
+<script src="src/js/beka-avatar.js"></script>
+<script src="src/js/area-board.js"></script>
+<script src="src/js/panels.js"></script>
+<script src="src/js/saude-cards.js"></script>
+<script src="src/js/email-card.js"></script>
+<script src="src/js/comunicacao.js"></script>
+<script src="src/js/widget-comunicacao.js"></script>
+<script src="src/js/financeiro-analise.js"></script>
+<script src="src/js/financeiro-tela.js"></script>
+<script src="src/js/widgets.js"></script>
+<script src="src/js/log-beka.js"></script>
+<script src="src/js/beca-orb.js"></script>
+<script src="src/js/fly.js"></script>
+
+<script src="src/js/pagina.js"></script>
+
+<script src="src/js/beka-home.js"></script>
+
+<script src="src/js/consumo.js"></script>
+
+<script src="src/js/ilha.js"></script>
+<script src="src/js/ilha-novidades.js"></script>
+
+<script src="demo/vitrine.js"></script>
+</body>
+</html>

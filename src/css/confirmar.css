@@ -1,0 +1,20 @@
+
+.bk-conf-ov {
+  position: fixed; inset: 0; z-index: 5000;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(3px);
+}
+.bk-conf {
+  width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 10px;
+  padding: 20px; border-radius: 14px;
+  background: var(--bg, #14151a); color: var(--text, #f2f2f5);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+.bk-conf-titulo { font-size: var(--fs-destaque, 15px); font-weight: var(--fw-forte, 600); line-height: 1.35; white-space: pre-wrap; }
+.bk-conf-corpo { font-size: var(--fs-detalhe, 13px); color: var(--muted, rgba(255, 255, 255, 0.65)); line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 40vh; overflow: auto; }
+.bk-conf-botoes { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+.bk-conf-botoes .kb-btn-sm { padding: 7px 16px; font-size: var(--fs-detalhe, 13px); }
+.bk-conf-sim:not(.kb-btn-red) { background: var(--accent, #7c6cff); border-color: transparent; color: #fff; }
+.bk-conf-sim:not(.kb-btn-red):hover { filter: brightness(1.12); }
+.bk-conf-botoes .kb-btn-sm:focus-visible { outline: 2px solid var(--accent, #7c6cff); outline-offset: 2px; }

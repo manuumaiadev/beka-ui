@@ -1,0 +1,38 @@
+
+.ml-linha {
+  position: fixed; left: 0; top: 50%; z-index: 322; width: 2px; height: 300px; transform: translateY(-50%);
+  border-radius: 0 2px 2px 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent, #60A5FA 18%, #60A5FA 82%, transparent);
+  box-shadow: 0 0 10px rgba(96, 165, 250, .75); transition: opacity .2s;
+}
+body.ml-aberto .ml-linha { opacity: 0; }
+.ml {
+  position: fixed; left: 14px; top: 50%; z-index: 321;
+  transform: translate(calc(-100% - 28px), -50%); transition: transform .25s cubic-bezier(.2, .8, .2, 1);
+}
+body.ml-aberto .ml { transform: translate(0, -50%); }
+.ml-painel {
+  display: flex; flex-direction: column; gap: 4px; padding: 8px; border-radius: 20px;
+  background: var(--glass-fundo), rgba(244, 247, 253, .86); border: 1px solid var(--glass-borda); box-shadow: var(--glass-sombra);
+  backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+html.dark .ml-painel { background: var(--glass-fundo), rgba(14, 18, 32, .82); }
+.ml-item {
+  position: relative; display: flex; align-items: center; height: 46px; padding: 0 11px; border: 0; border-radius: 12px;
+  background: transparent; color: var(--c); cursor: pointer; font: inherit; text-align: left;
+  transition: background .2s, filter .2s;
+}
+.ml-item svg { width: 24px; height: 24px; flex-shrink: 0; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c) 55%, transparent)); }
+.ml-nome {
+  max-width: 0; margin-left: 0; opacity: 0; overflow: hidden; white-space: nowrap;
+  font-family: 'Orbitron', 'Segoe UI', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  transition: max-width .3s ease, margin-left .3s ease, opacity .25s ease; transition-delay: calc(var(--i) * 35ms);
+}
+.ml-painel:hover .ml-nome, .ml-painel:focus-within .ml-nome { max-width: 190px; margin-left: 12px; opacity: 1; }
+.ml-item:hover, .ml-item:focus-visible { background: color-mix(in srgb, var(--c) 10%, transparent); outline: none; }
+.ml-item.ml-ativo { background: color-mix(in srgb, var(--c) 16%, transparent); }
+.ml-item.ml-ativo::before {
+  content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 2px; border-radius: 2px;
+  background: var(--c); box-shadow: 0 0 8px var(--c);
+}
+@media (prefers-reduced-motion: reduce) { .ml, .ml-nome, .ml-linha { transition: none; } }

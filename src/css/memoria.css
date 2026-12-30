@@ -1,0 +1,94 @@
+
+
+#memoriaSettings { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+
+.mem-topo { display: flex; flex-direction: column; gap: 8px; }
+.mem-intro { font-size: 12px; line-height: 1.5; color: var(--muted); }
+.mem-acoes { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mem-total { font-size: 12px; color: var(--muted); }
+.mem-btn-sec {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  padding: 4px 12px !important;
+  font-size: 12px !important;
+}
+
+.mem-secao {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mem-secao-hd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.mem-qtd {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 0 7px;
+}
+.mem-add {
+  margin-left: auto;
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+.mem-add:hover { background: var(--surface); }
+.mem-vazio { font-size: 11.5px; color: var(--muted); padding: 2px 0; }
+
+.mem-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 4px 4px;
+  border-radius: 6px;
+  flex-wrap: wrap;
+}
+.mem-item:hover { background: var(--surface); }
+.mem-txt { flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.mem-data { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.mem-item-btns { display: flex; gap: 2px; opacity: 0; transition: opacity .15s; }
+.mem-item:hover .mem-item-btns, .mem-item:focus-within .mem-item-btns { opacity: 1; }
+.mem-item-btns button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 5px;
+  border-radius: 5px;
+}
+.mem-item-btns button:hover { color: var(--text); background: var(--border); }
+
+.mem-edit {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 12.5px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--s1);
+  color: var(--text);
+  resize: vertical;
+}
+.mem-edit-btns { display: flex; gap: 6px; margin-top: 4px; }
+.mem-edit-btns .kb-modal-save { padding: 4px 12px; font-size: 12px; }
+
+.mem-rodape { font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }

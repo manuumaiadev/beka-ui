@@ -1,0 +1,24 @@
+
+
+.chat-dia {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 2px;
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  user-select: none;
+}
+.chat-dia::before,
+.chat-dia::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.chat-dia span { white-space: nowrap; }
+
+.bk-chip.bk-chip-mem { border-color: rgba(160,120,255,0.50); background: rgba(160,120,255,0.12); }
