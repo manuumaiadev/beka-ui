@@ -108,7 +108,7 @@ function _updateBgGradient(area) {
   if (!bg) return;
   var c = (typeof _getAreaColors === 'function') ? _getAreaColors(area) : null;
   if (!c) { bg.style.background = _getClimateGradient(); return; }
-  bg.style.background = 'linear-gradient(135deg, ' + _rgbToHex(c.from) + ', ' + _rgbToHex(c.to) + ')';
+  bg.style.background = 'linear-gradient(' + (_isDark() ? '135deg' : '180deg') + ', ' + _rgbToHex(c.from) + ', ' + _rgbToHex(c.to) + ')';
 }
 
 var _COLORS_DARK = {
@@ -125,18 +125,16 @@ var _PESSOAL_DARK = {
   sunny:  { from:[6,18,40],   to:[3,10,24]  }
 };
 
-var _COLORS_LIGHT = {
-  trabalho:   { from:[242,246,252], to:[226,234,246]  },
-  saude:      { from:[251,243,246], to:[242,228,234]  },
-  social:     { from:[243,248,241], to:[229,238,225]  },
-  financeiro: { from:[251,248,239], to:[242,236,220]  }
-};
+// Tema claro: céu azul em degradê (mais azul no alto, claro embaixo); as nuvens leves vêm do CSS (#bg-layer::before).
+// Chuva/nublado/tempestade deixam o céu um pouco mais acinzentado. Todas as áreas usam o mesmo céu.
+var _CEU = { from:[96,170,240], to:[216,236,252] };
+var _COLORS_LIGHT = { trabalho: _CEU, saude: _CEU, social: _CEU, financeiro: _CEU };
 var _PESSOAL_LIGHT = {
-  night:  { from:[244,243,250], to:[230,228,242]  },
-  storm:  { from:[242,242,245], to:[228,228,234]  },
-  rain:   { from:[241,245,250], to:[226,233,243]  },
-  cloud:  { from:[243,244,247], to:[230,232,238]  },
-  sunny:  { from:[243,247,252], to:[227,236,247]  }
+  night:  { from:[84,142,218],  to:[196,220,244] },
+  storm:  { from:[120,146,178], to:[206,218,232] },
+  rain:   { from:[112,160,210], to:[208,225,242] },
+  cloud:  { from:[110,168,226], to:[212,230,246] },
+  sunny:  _CEU
 };
 function _isDark() {
   return document.body.classList.contains('dark') || document.documentElement.classList.contains('dark');
@@ -677,7 +675,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var bg = document.getElementById('bg-layer');
     if (!bg) return;
     bg.style.background =
-      'linear-gradient(135deg,rgb(' + fromRGB.join(',') + '),rgb(' + toRGB.join(',') + '))';
+      'linear-gradient(' + (_isDark() ? '135deg' : '180deg') + ',rgb(' + fromRGB.join(',') + '),rgb(' + toRGB.join(',') + '))';
   }
 
   var _rafGrad = null;

@@ -7221,3 +7221,74 @@ body.bk-fly-open .bk-flutuante:not(#kbColunaJanela) { display: none !important; 
 .bt-lista[hidden] { display: none; }
 .bt-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; color: var(--text); }
 .bt-tag { font-size: 11px; color: var(--accent); white-space: nowrap; }
+
+/* Modo claro: o céu aparece (a coluna central fica transparente) */
+html:not(.dark) .chat-col,
+body:not(.dark) .chat-col { background: transparent !important; }
+
+/* Nuvens leves no céu do modo claro (só CSS; param se a pessoa pediu menos movimento) */
+html:not(.dark) #bg-layer::before,
+html:not(.dark) #bg-layer::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; background-repeat: repeat-x; filter: blur(2px);
+}
+html:not(.dark) #bg-layer::before {
+  background-image:
+    radial-gradient(ellipse 260px 70px at 18% 22%, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 190px 55px at 24% 25%, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 320px 80px at 72% 14%, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 220px 60px at 80% 17%, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 70%);
+  background-size: 1600px 100%;
+  animation: nuvem-desliza 220s linear infinite;
+}
+html:not(.dark) #bg-layer::after {
+  background-image:
+    radial-gradient(ellipse 300px 75px at 45% 62%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 240px 60px at 52% 65%, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 280px 70px at 8% 80%, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 70%);
+  background-size: 1900px 100%;
+  animation: nuvem-desliza 340s linear infinite reverse;
+}
+@keyframes nuvem-desliza { from { background-position-x: 0; } to { background-position-x: 1600px; } }
+@media (prefers-reduced-motion: reduce) {
+  html:not(.dark) #bg-layer::before, html:not(.dark) #bg-layer::after { animation: none; }
+}
+
+/* ═══════════════════════════════
+   MODO CLARO — céu azul: textos escuros e fortes para nada sumir no fundo
+   (só vale no claro; o escuro não muda)
+   ═══════════════════════════════ */
+html:not(.dark) body, body:not(.dark) {
+  --text:  #0f1b3d;
+  --muted: rgba(15,27,61,0.72);
+  --bkp-suave: rgba(15,27,61,0.72);
+}
+html:not(.dark) .bk-palco, html:not(.dark) .bk-palco-legenda, html:not(.dark) .bk-copo-card, html:not(.dark) #homeAgendaCard {
+  --bkp-texto: #0f1b3d; --bkp-suave: rgba(15,27,61,0.72);
+}
+/* relógio: data e clima */
+html:not(.dark) .cam-date, body:not(.dark) .cam-date,
+html:not(.dark) .cam-weather, body:not(.dark) .cam-weather { color: rgba(15,27,61,0.88) !important; text-shadow: 0 1px 0 rgba(255,255,255,0.35); opacity: 1 !important; }
+html:not(.dark) .cam-sep, body:not(.dark) .cam-sep { opacity: 0.8 !important; }
+html:not(.dark) .cam-weather, body:not(.dark) .cam-weather { border-left-color: rgba(15,27,61,0.25) !important; }
+/* horários da agenda e destaques que eram azul-claro (#60A5FA): azul escuro no fundo claro */
+html:not(.dark) .in-hora-ev, html:not(.dark) .in-kicker, html:not(.dark) .in-clima .bk-wx-ico,
+html:not(.dark) .in-agenda .bkp-ev-h, html:not(.dark) .bkp-ev-h, html:not(.dark) .bkp-cl-h, html:not(.dark) .bkp-tb-horas,
+html:not(.dark) .cc-vivo-pr { color: #1b3f9e; }
+html:not(.dark) .in-check { border-color: #1b3f9e; }
+html:not(.dark) .sp-trab-ag-time { color: #a24a00; }
+html:not(.dark) .in-kicker span { color: rgba(15,27,61,0.72); }
+/* telas centrais (Agenda e outras): painel branco leitoso, para o texto escuro não ficar sobre cinza-azulado */
+html:not(.dark) .cv-view { background: rgba(255,255,255,0.90) !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+html:not(.dark) .cv-header { background: rgba(255,255,255,0.55); border-bottom-color: rgba(15,27,61,0.10); }
+html:not(.dark) .ag-quando { color: #1b3f9e; }
+
+/* relógio e clima de verdade (as cores brancas do escuro não valem no claro) + sem estrelas no céu de dia */
+html:not(.dark) body .ambient-header-fixed .cam-clock,
+html:not(.dark) body .ambient-header-fixed .cam-sep { color: #0f1b3d !important; text-shadow: none !important; }
+html:not(.dark) body .ambient-header-fixed .cam-date { color: rgba(15,27,61,0.88) !important; opacity: 1 !important; }
+html:not(.dark) body .ambient-header-fixed .cam-w-temp { color: #0f1b3d !important; }
+html:not(.dark) body .ambient-header-fixed .cam-w-desc { color: rgba(15,27,61,0.86) !important; }
+html:not(.dark) body .ambient-header-fixed .cam-w-detail { color: rgba(15,27,61,0.72) !important; }
+html:not(.dark) body .ambient-header-fixed .cam-w-icon { color: #1b3f9e !important; }
+html:not(.dark) #star-canvas { display: none !important; }
+html:not(.dark) body .ambient-header-fixed .cam-clock span:not(.cam-sep) { color: #0f1b3d !important; }
