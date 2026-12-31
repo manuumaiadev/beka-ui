@@ -84,8 +84,9 @@
     return !document.documentElement.classList.contains('dark') &&
            !(document.body && document.body.classList.contains('dark'));
   }
-  var LIGHT_INK = [8, 36, 120];
-  function lightTone(c) { return mix(c, LIGHT_INK, 0.45); }
+  // Tema claro: a esfera é um sol (amarelo/âmbar) sobre o céu azul. As cores da Beka (azul) só valem no escuro.
+  var SOL = { deep: [188, 88, 0], mid: [245, 152, 0], hi: [255, 204, 28] };
+  function lightTone(c, nome) { return SOL[nome] || c; }
 
   function paintDot(cv, col, whiteCore) {
     var n = cv.width, h = n / 2, g = cv.getContext('2d');
@@ -135,10 +136,10 @@
     var n = cv.width, h = n / 2, g = cv.getContext('2d');
     g.clearRect(0, 0, n, n);
     var gr = g.createRadialGradient(h, h, 0, h, h, h);
-    var tint = mix([255, 255, 255], mid, 0.06);
-    gr.addColorStop(0, rgba(tint, 0.85));
-    gr.addColorStop(0.45, rgba(tint, 0.6));
-    gr.addColorStop(0.72, rgba(tint, 0.2));
+    var tint = mix([255, 255, 255], mid, 0.3);   // sol: um disco quente atrás dos pontos
+    gr.addColorStop(0, rgba(tint, 0.7));
+    gr.addColorStop(0.45, rgba(tint, 0.5));
+    gr.addColorStop(0.72, rgba(tint, 0.16));
     gr.addColorStop(1, rgba(tint, 0));
     g.fillStyle = gr; g.fillRect(0, 0, n, n);
   }
@@ -146,9 +147,9 @@
     var n = cv.width, h = n / 2, g = cv.getContext('2d');
     g.clearRect(0, 0, n, n);
     var gr = g.createRadialGradient(h, h, 0, h, h, h);
-    gr.addColorStop(0, rgba(mid, 0.14));
-    gr.addColorStop(0.32, rgba(mid, 0.08));
-    gr.addColorStop(0.55, rgba(deep, 0.03));
+    gr.addColorStop(0, rgba(mid, 0.6));
+    gr.addColorStop(0.32, rgba(mid, 0.34));
+    gr.addColorStop(0.55, rgba(deep, 0.12));
     gr.addColorStop(1, rgba(deep, 0));
     g.fillStyle = gr; g.fillRect(0, 0, n, n);
   }
@@ -156,8 +157,8 @@
     var n = cv.width, h = n / 2, g = cv.getContext('2d');
     g.clearRect(0, 0, n, n);
     var gr = g.createRadialGradient(h, h, 0, h, h, h);
-    gr.addColorStop(0, rgba(mid, 0.32));
-    gr.addColorStop(0.15, rgba(mid, 0.2));
+    gr.addColorStop(0, rgba(mid, 1));
+    gr.addColorStop(0.15, rgba(mid, 0.7));
     gr.addColorStop(0.45, rgba(mid, 0.06));
     gr.addColorStop(1, rgba(mid, 0));
     g.fillStyle = gr; g.fillRect(0, 0, n, n);
@@ -315,7 +316,7 @@
     if (!force && Math.abs(key - this.palKey) < 40) return;
     this.palKey = key;
     if (this.light) {
-      var deep = lightTone(p.deep), mid = lightTone(p.mid), hi = lightTone(p.hi);
+      var deep = lightTone(p.deep, 'deep'), mid = lightTone(p.mid, 'mid'), hi = lightTone(p.hi, 'hi');
       paintDot(this.sprDeep, deep, false);
       paintDot(this.sprMid, mid, false);
       paintDot(this.sprHi, hi, false);
